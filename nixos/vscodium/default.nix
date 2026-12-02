@@ -42,13 +42,7 @@
                   ms-toolsai.vscode-jupyter-slideshow
                   myriad-dreamin.tinymist
                   reditorsupport.r
-                  # POST: servers reject GET queries past ~8 KB.
-                  (RoweWilsonFrederiskHolme.wikitext.overrideAttrs (old: {
-                    postInstall = (old.postInstall or "") + ''
-                      substituteInPlace $out/share/vscode/extensions/RoweWilsonFrederiskHolme.wikitext/dist/extension-node.js \
-                        --replace-fail 'i.request(r,{method:"GET"}),g=o.View' 'i.request(r,{method:"POST"}),g=o.View'
-                    '';
-                  }))
+                  RoweWilsonFrederiskHolme.wikitext
                 ]
                 ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
                   {

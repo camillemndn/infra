@@ -25,6 +25,9 @@ python3.pkgs.buildPythonApplication rec {
     toml
   ];
 
+  # Pinned below 6; its one call falls back to UTF-8 on any error.
+  pythonRelaxDeps = [ "chardet" ];
+
   pythonImportsCheck = [
     "pdftocgen"
   ];
