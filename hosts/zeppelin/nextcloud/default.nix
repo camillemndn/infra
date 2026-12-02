@@ -9,11 +9,6 @@ let
 in
 
 {
-  age.secrets.nextcloud-adminpass = {
-    file = ./adminpass.age;
-    owner = "nextcloud";
-  };
-
   services = {
     collabora-online = {
       enable = true;
@@ -39,7 +34,7 @@ in
 
     nextcloud = {
       enable = true;
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
       hostName = "cloud.mndn.fr";
       autoUpdateApps.enable = true;
       caching.redis = true;
@@ -49,8 +44,6 @@ in
       phpOptions."opcache.interned_strings_buffer" = "23";
 
       config = {
-        adminuser = "Camille";
-        adminpassFile = config.age.secrets.nextcloud-adminpass.path;
         dbtype = "mysql";
       };
 

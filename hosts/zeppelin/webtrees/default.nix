@@ -41,10 +41,10 @@ with lib;
 
         phpPackage = pkgs.php84;
 
-        phpOptions = ''
-          post_max_size = 5M
-          upload_max_filesize = 5M
-        '';
+        phpOptions = {
+          post_max_size = "5M";
+          upload_max_filesize = "5M";
+        };
       };
 
       nginx.virtualHosts.${cfg.hostName} = {

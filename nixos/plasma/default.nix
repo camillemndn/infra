@@ -15,7 +15,7 @@ lib.mkIf config.services.desktopManager.plasma6.enable {
       kdePackages.kclock
       kdePackages.skanlite
       kdePackages.skanpage
-      libreoffice-qt-fresh
+      libreoffice-qt
     ];
   };
 
@@ -23,8 +23,8 @@ lib.mkIf config.services.desktopManager.plasma6.enable {
   home-manager.sharedModules = [ { gtk.gtk2.force = true; } ];
   programs.partition-manager.enable = true;
 
-  # The DMS greeter replaces SDDM where it is enabled.
-  services.displayManager.sddm = lib.mkIf (!config.services.displayManager.dms-greeter.enable) {
+  # The Dux greeter replaces SDDM where it is enabled.
+  services.displayManager.sddm = lib.mkIf (!config.services.displayManager.dux-greeter.enable) {
     enable = lib.mkDefault true;
     autoLogin.relogin = lib.mkDefault true;
   };

@@ -6,7 +6,7 @@
 }:
 
 let
-  cfg = config.programs.dms-shell;
+  cfg = config.programs.dux-shell;
 in
 
 lib.mkIf cfg.enable {
@@ -66,10 +66,9 @@ lib.mkIf cfg.enable {
       services.tailscale-systray.enable = true;
 
       xdg.configFile = {
-        # The config.kdl that `dms setup` writes, followed by custom.kdl; the dms/*.kdl it includes stay DankMaterialShell's to write, and are optional until DMS first writes them.
+        # The config.kdl that `dms setup` writes, followed by custom.kdl; the optional dms/*.kdl it includes stay Dux Shell's to write.
         "niri/config.kdl".source = pkgs.runCommand "niri-config.kdl" { } ''
-          sed 's|^include "dms/|include optional=true "dms/|' \
-            ${cfg.package.src}/core/internal/config/embedded/niri.kdl > $out
+          cat ${cfg.package.src}/core/internal/config/embedded/niri.kdl > $out
           printf '\ninclude "custom.kdl"\n' >> $out
         '';
 
@@ -81,10 +80,7 @@ lib.mkIf cfg.enable {
   ];
 
   programs = {
-    dms-shell = {
-      # 2.x, for plugins whose manifest lists several `components`; packaged as dux-shell there.
-      package = pkgs.unstable.dux-shell;
-      quickshell.package = pkgs.unstable.quickshell;
+    dux-shell = {
       systemd.target = "niri.service";
 
       # Bar widget driving gpu-screen-recorder, with system and microphone audio.
@@ -97,19 +93,20 @@ lib.mkIf cfg.enable {
     };
 
     # Indexes files for the launcher's file search.
-    dsearch.enable = true;
+    dux-search.enable = true;
     # setcap wrapper for gsr-kms-server: recording without a prompt.
     gpu-screen-recorder.enable = true;
     localsend.enable = true;
     niri.enable = lib.mkDefault true;
   };
 
-  services.displayManager.dms-greeter = {
-    enable = lib.mkDefault true;
-    compositor.name = lib.mkDefault "niri";
-    # This module runs the greeter from share/quickshell/dms, which dux-shell does not install.
-    # It also adds the package to systemPackages, where the session's `dms` must take precedence.
-    package = lib.lowPrio pkgs.dms-shell;
-    quickshell.package = pkgs.quickshell;
+  services.displayManager = {
+    # Plasma's module also gives its own session at mkDefault priority.
+    defaultSession = lib.mkOverride 999 "niri";
+
+    dux-greeter = {
+      enable = lib.mkDefault true;
+      compositor.name = lib.mkDefault "niri";
+    };
   };
 }

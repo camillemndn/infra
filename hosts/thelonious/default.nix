@@ -7,7 +7,7 @@
   };
 
   programs = {
-    dms-shell.enable = true;
+    dux-shell.enable = true;
     nixvim.enable = true;
   };
 

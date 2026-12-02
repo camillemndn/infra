@@ -26,7 +26,7 @@ let
         [
           atk
           gdk-pixbuf
-          gexiv2
+          gexiv2_0_10
           glib
           gobject-introspection
           gtk3

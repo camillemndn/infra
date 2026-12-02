@@ -1,10 +1,10 @@
-Gramps Web packages from https://github.com/NixOS/nixpkgs/pull/566475,
-rebased onto nixos-26.05 (gexiv2_0_10 is still named gexiv2 there).
+Gramps Web packages from https://github.com/NixOS/nixpkgs/pull/566475
+(head 8c5db3b09d2960b072913b8dfbbbd3481581ab98), applied on nixos-26.11.
 Drop once the PR reaches the pinned branch.
 
 diff --git a/pkgs/by-name/gr/gramps-web/package.nix b/pkgs/by-name/gr/gramps-web/package.nix
 new file mode 100644
-index 000000000..5ac80461d
+index 00000000000000..58b41ff67061b8
 --- /dev/null
 +++ b/pkgs/by-name/gr/gramps-web/package.nix
 @@ -0,0 +1,38 @@
@@ -16,7 +16,7 @@ index 000000000..5ac80461d
 +
 +buildNpmPackage (finalAttrs: {
 +  pname = "gramps-web";
-+  version = "26.9.1";
++  version = "26.11.0";
 +
 +  __structuredAttrs = true;
 +
@@ -24,10 +24,10 @@ index 000000000..5ac80461d
 +    owner = "gramps-project";
 +    repo = "gramps-web";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ej2uTYfdw0as31Xg5yXwpHl8OVJAzVFnTTnA/q3I4Nk=";
++    hash = "sha256-vm5qpcS87RGmosDM+/4UogNJ8Zjhae6SqZWbENMhRiI=";
 +  };
 +
-+  npmDepsHash = "sha256-Wm4+0GihvvcBXs1oaaBzmKrS5/sqCUeoBrU9LlUDMgU=";
++  npmDepsHash = "sha256-XAFgQMQUXXa8lKM0GSIMiBcVSdNGzCfs2rslk/UuB+M=";
 +
 +  installPhase = ''
 +    runHook preInstall
@@ -39,7 +39,7 @@ index 000000000..5ac80461d
 +    description = "Open source online genealogy system, the frontend of Gramps Web";
 +    homepage = "https://www.grampsweb.org/";
 +    changelog = "https://github.com/gramps-project/gramps-web/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Only;
++    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [
 +      anthonyroussel
 +      jk
@@ -48,10 +48,10 @@ index 000000000..5ac80461d
 +})
 diff --git a/pkgs/by-name/gr/gramps-webapi/package.nix b/pkgs/by-name/gr/gramps-webapi/package.nix
 new file mode 100644
-index 000000000..8c8b554ba
+index 00000000000000..bf670ec7f630c4
 --- /dev/null
 +++ b/pkgs/by-name/gr/gramps-webapi/package.nix
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,134 @@
 +{
 +  lib,
 +  python3Packages,
@@ -63,7 +63,7 @@ index 000000000..8c8b554ba
 +
 +python3Packages.buildPythonApplication (finalAttrs: {
 +  pname = "gramps-webapi";
-+  version = "3.22.1";
++  version = "3.25.1";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
@@ -72,12 +72,13 @@ index 000000000..8c8b554ba
 +    owner = "gramps-project";
 +    repo = "gramps-web-api";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0z1r1tkXafn4sw+T2hFd5jz53nRRKIq1c9V3GKQPWXw=";
++    hash = "sha256-zeb3n3VIZ7tlr/e5yYzmKgfkYhoj/JqMGEqZ2Ry3d6o=";
 +  };
 +
 +  pythonRelaxDeps = [
 +    "pillow"
 +    "pygobject"
++    "pywebpush"
 +  ];
 +
 +  build-system = with python3Packages; [
@@ -94,6 +95,7 @@ index 000000000..8c8b554ba
 +      boto3
 +      celery
 +      click
++      cryptography
 +      ffmpeg-python
 +      flask
 +      flask-caching
@@ -115,10 +117,12 @@ index 000000000..8c8b554ba
 +      orjson
 +      pdf2image
 +      pillow
++      psycopg2-binary
++      py-vapid
 +      pygobject3
 +      pytesseract
++      pywebpush
 +      requests
-+      sifts
 +      sqlalchemy
 +      typing-extensions
 +      unidecode
@@ -138,6 +142,10 @@ index 000000000..8c8b554ba
 +        accelerate
 +      ]
 +      ++ pydantic-ai-slim.optional-dependencies.openai;
++    face = with python3Packages; [
++      opencv-python-headless
++    ];
++    sentry = with python3Packages; [ sentry-sdk ] ++ sentry-sdk.optional-dependencies.flask;
 +  };
 +
 +  nativeBuildInputs = [
@@ -154,13 +162,13 @@ index 000000000..8c8b554ba
 +    ]
 +    ++ moto.optional-dependencies.s3;
 +
-+  preCheck = ''
-+    export GRAMPSWEB_VECTOR_EMBEDDING_MODEL=test-model-ignore
-+    export GRAMPSWEB_VECTOR_EMBEDDING_BASE_URL=http://localhost:1234
-+  '';
-+
 +  disabledTestPaths = [
++    # Slow and require every LLM provider SDK,
++    # PyTorch and Internet access to download an embedding model
++    "tests/test_llm_agent.py"
 +    "tests/test_llm_errors.py"
++    "tests/test_llm_history.py"
++    "tests/test_llm_render.py"
 +    "tests/test_llm_tools.py"
 +    "tests/test_endpoints"
 +  ];
@@ -179,7 +187,7 @@ index 000000000..8c8b554ba
 +  };
 +})
 diff --git a/pkgs/by-name/gr/gramps/package.nix b/pkgs/by-name/gr/gramps/package.nix
-index 290f80bfd..44075dc3b 100644
+index 4b9e6177b86874..44075dc3b1c68e 100644
 --- a/pkgs/by-name/gr/gramps/package.nix
 +++ b/pkgs/by-name/gr/gramps/package.nix
 @@ -1,126 +1,12 @@
@@ -191,7 +199,7 @@ index 290f80bfd..44075dc3b 100644
    python3Packages,
 -  glibcLocales,
 -  intltool,
--  gexiv2,
+-  gexiv2_0_10,
 -  pango,
 -  gobject-introspection,
 -  wrapGAppsHook3,
@@ -208,7 +216,7 @@ index 290f80bfd..44075dc3b 100644
  }:
  
 -python3Packages.buildPythonApplication (finalAttrs: {
--  version = "6.0.6";
+-  version = "6.0.8";
 -  pname = "gramps";
 -  pyproject = true;
 -
@@ -216,7 +224,7 @@ index 290f80bfd..44075dc3b 100644
 -    owner = "gramps-project";
 -    repo = "gramps";
 -    tag = "v${finalAttrs.version}";
--    hash = "sha256-+sWO+c7haKXH42JVT6Zpz70cHdGC/TPgBUMSD+0+/JI=";
+-    hash = "sha256-Kq+QyhghBmUzl+ooCYSl2yNMvrBDnQS6Zg3nBI1jbRo=";
 -  };
 -
 -  patches = [
@@ -260,7 +268,7 @@ index 290f80bfd..44075dc3b 100644
 -  buildInputs = [
 -    gtk3
 -    pango
--    gexiv2
+-    gexiv2_0_10
 -  ]
 -  # Map support
 -  ++ lib.optionals enableOSM [
@@ -316,7 +324,7 @@ index 290f80bfd..44075dc3b 100644
 +)
 diff --git a/pkgs/development/python-modules/flask-smorest/default.nix b/pkgs/development/python-modules/flask-smorest/default.nix
 new file mode 100644
-index 000000000..e1f5361bc
+index 00000000000000..5bec510b46f060
 --- /dev/null
 +++ b/pkgs/development/python-modules/flask-smorest/default.nix
 @@ -0,0 +1,54 @@
@@ -369,14 +377,14 @@ index 000000000..e1f5361bc
 +  meta = {
 +    description = "DB agnostic framework to build auto-documented REST APIs with Flask and marshmallow";
 +    homepage = "https://flask-smorest.readthedocs.io";
-+    changelog = "https://github.com/marshmallow-code/flask-smorest/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/marshmallow-code/flask-smorest/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/development/python-modules/gedcom7/default.nix b/pkgs/development/python-modules/gedcom7/default.nix
 new file mode 100644
-index 000000000..27d06a6cb
+index 00000000000000..e60e02fd443805
 --- /dev/null
 +++ b/pkgs/development/python-modules/gedcom7/default.nix
 @@ -0,0 +1,40 @@
@@ -391,14 +399,14 @@ index 000000000..27d06a6cb
 +
 +buildPythonPackage (finalAttrs: {
 +  pname = "gedcom7";
-+  version = "1.1.0";
++  version = "1.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "DavidMStraub";
 +    repo = "python-gedcom7";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4gsQ7Cnk83NVGuwvnMFsKUN58DsnRuNY1P1xVMkxLoU=";
++    hash = "sha256-HAbYFkvme1Mkq58yitb28DMSEQzTO/cajZ+NTjR6GWE=";
 +  };
 +
 +  build-system = [
@@ -422,10 +430,10 @@ index 000000000..27d06a6cb
 +})
 diff --git a/pkgs/development/python-modules/gramps-gedcom7/default.nix b/pkgs/development/python-modules/gramps-gedcom7/default.nix
 new file mode 100644
-index 000000000..3f14cf2fc
+index 00000000000000..4ea613b0764ba3
 --- /dev/null
 +++ b/pkgs/development/python-modules/gramps-gedcom7/default.nix
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  fetchFromGitHub,
@@ -442,14 +450,14 @@ index 000000000..3f14cf2fc
 +
 +buildPythonPackage (finalAttrs: {
 +  pname = "gramps-gedcom7";
-+  version = "0.3.1";
++  version = "0.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "DavidMStraub";
 +    repo = "gramps-gedcom7";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yRHDF327gR8R7QcVk+7db+fk0IGo9ZiD3qIodlj7lT0=";
++    hash = "sha256-9o/1J6sDSJ/Db3ncaXfb8FSZ87yRYJUWTHxCRML5yh4=";
 +  };
 +
 +  build-system = [
@@ -469,6 +477,11 @@ index 000000000..3f14cf2fc
 +    pytestCheckHook
 +  ];
 +
++  disabledTests = [
++    # Wrong MIME type detected for .1 file extension
++    "test_media_with_an_unknown_type_is_given_one_and_reported"
++  ];
++
 +  # https://github.com/NixOS/nixpkgs/issues/149812
 +  # https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection
 +  strictDeps = false;
@@ -478,14 +491,14 @@ index 000000000..3f14cf2fc
 +  meta = {
 +    description = "GEDCOM 7 support for Gramps";
 +    homepage = "https://github.com/DavidMStraub/gramps-gedcom7";
-+    changelog = "https://github.com/DavidMStraub/gramps-gedcom7/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/DavidMStraub/gramps-gedcom7/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/development/python-modules/gramps-object-query-language/default.nix b/pkgs/development/python-modules/gramps-object-query-language/default.nix
 new file mode 100644
-index 000000000..e33773e0a
+index 00000000000000..41efc90fa8e72f
 --- /dev/null
 +++ b/pkgs/development/python-modules/gramps-object-query-language/default.nix
 @@ -0,0 +1,45 @@
@@ -501,14 +514,14 @@ index 000000000..e33773e0a
 +
 +buildPythonPackage (finalAttrs: {
 +  pname = "gramps-object-query-language";
-+  version = "0.5.3";
++  version = "0.5.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "dsblank";
 +    repo = "gramps-object-query-language";
 +    tag = finalAttrs.version;
-+    hash = "sha256-/zvy93yFsz3buYwQ6SKXWPKH77o1q8k1Zg448GOIdWs=";
++    hash = "sha256-B9ObjRmVwtq9EW2Vp+FABUBR+stBzYaiSxVLQ0OUI+E=";
 +  };
 +
 +  build-system = [
@@ -536,7 +549,7 @@ index 000000000..e33773e0a
 +})
 diff --git a/pkgs/development/python-modules/gramps-ql/default.nix b/pkgs/development/python-modules/gramps-ql/default.nix
 new file mode 100644
-index 000000000..6ad1e8f6e
+index 00000000000000..6ad1e8f6ea25a3
 --- /dev/null
 +++ b/pkgs/development/python-modules/gramps-ql/default.nix
 @@ -0,0 +1,49 @@
@@ -595,7 +608,7 @@ rename from pkgs/by-name/gr/gramps/check-locale-hasattr-textdomain.patch
 rename to pkgs/development/python-modules/gramps/check-locale-hasattr-textdomain.patch
 diff --git a/pkgs/development/python-modules/gramps/default.nix b/pkgs/development/python-modules/gramps/default.nix
 new file mode 100644
-index 000000000..5b083caa1
+index 00000000000000..8ada53feda8e7d
 --- /dev/null
 +++ b/pkgs/development/python-modules/gramps/default.nix
 @@ -0,0 +1,154 @@
@@ -614,7 +627,7 @@ index 000000000..5b083caa1
 +  wrapGAppsHook3,
 +
 +  # buildInputs
-+  gexiv2,
++  gexiv2_0_10,
 +  gtk3,
 +  pango,
 +
@@ -677,7 +690,7 @@ index 000000000..5b083caa1
 +  ];
 +
 +  buildInputs = [
-+    gexiv2
++    gexiv2_0_10
 +    gtk3
 +    pango
 +  ]
@@ -759,7 +772,7 @@ rename from pkgs/by-name/gr/gramps/disable-gtk-warning-dialog.patch
 rename to pkgs/development/python-modules/gramps/disable-gtk-warning-dialog.patch
 diff --git a/pkgs/development/python-modules/object-ql/default.nix b/pkgs/development/python-modules/object-ql/default.nix
 new file mode 100644
-index 000000000..59c16db41
+index 00000000000000..d45806b80c5440
 --- /dev/null
 +++ b/pkgs/development/python-modules/object-ql/default.nix
 @@ -0,0 +1,46 @@
@@ -776,7 +789,7 @@ index 000000000..59c16db41
 +
 +buildPythonPackage (finalAttrs: {
 +  pname = "object-ql";
-+  version = "0.1.3-unstable-2025-02-12";
++  version = "0.1.3-unstable-2025-02-11";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
@@ -809,97 +822,9 @@ index 000000000..59c16db41
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index fc22d1832..7b77da082 100644
---- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -16,6 +16,9 @@
-   pydantic,
-   typing-inspection,
- 
-+  # optional-dependencies
-+  openai,
-+  tiktoken,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -47,6 +50,13 @@ buildPythonPackage (finalAttrs: {
-     typing-inspection
-   ];
- 
-+  optional-dependencies = {
-+    openai = [
-+      openai
-+      tiktoken
-+    ];
-+  };
-+
-   pythonImportsCheck = [
-     "pydantic_ai"
-   ];
-diff --git a/pkgs/development/python-modules/sifts/default.nix b/pkgs/development/python-modules/sifts/default.nix
-new file mode 100644
-index 000000000..1003ad580
---- /dev/null
-+++ b/pkgs/development/python-modules/sifts/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  numpy,
-+  psycopg2-binary,
-+  pytestCheckHook,
-+  setuptools-scm,
-+  setuptools,
-+  sqlalchemy,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "sifts";
-+  version = "1.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "DavidMStraub";
-+    repo = "sifts";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-mh2lkiKiyQTvDnMJeIwicLN0BEE9UBfPiw6rXuMNwZw=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    numpy
-+    psycopg2-binary
-+    sqlalchemy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # requires Docker
-+    "tests/sifts/test_postgres.py"
-+  ];
-+
-+  pythonImportsCheck = [ "sifts" ];
-+
-+  meta = {
-+    description = "Simple full text and vector search engine Python library";
-+    homepage = "https://github.com/DavidMStraub/sifts";
-+    changelog = "https://github.com/DavidMStraub/sifts/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ anthonyroussel ];
-+  };
-+})
 diff --git a/pkgs/development/python-modules/yclade/default.nix b/pkgs/development/python-modules/yclade/default.nix
 new file mode 100644
-index 000000000..d09912241
+index 00000000000000..d09912241502c6
 --- /dev/null
 +++ b/pkgs/development/python-modules/yclade/default.nix
 @@ -0,0 +1,47 @@
@@ -951,10 +876,10 @@ index 000000000..d09912241
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b523906a..a34d0fe9f 100644
+index 6bb67cf02abcd1..2b9a06fea1c3c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5793,6 +5793,8 @@ self: super: with self; {
+@@ -6373,6 +6373,8 @@ self: super: with self; {
  
    flask-simpleldap = callPackage ../development/python-modules/flask-simpleldap { };
  
@@ -963,7 +888,7 @@ index 7b523906a..a34d0fe9f 100644
    flask-sock = callPackage ../development/python-modules/flask-sock { };
  
    flask-socketio = callPackage ../development/python-modules/flask-socketio { };
-@@ -6171,6 +6173,8 @@ self: super: with self; {
+@@ -6767,6 +6769,8 @@ self: super: with self; {
      }
    );
  
@@ -972,7 +897,7 @@ index 7b523906a..a34d0fe9f 100644
    gehomesdk = callPackage ../development/python-modules/gehomesdk { };
  
    gekitchen = callPackage ../development/python-modules/gekitchen { };
-@@ -6740,6 +6744,16 @@ self: super: with self; {
+@@ -7328,6 +7332,16 @@ self: super: with self; {
  
    grammalecte = callPackage ../development/python-modules/grammalecte { };
  
@@ -989,7 +914,7 @@ index 7b523906a..a34d0fe9f 100644
    grandalf = callPackage ../development/python-modules/grandalf { };
  
    granian = callPackage ../development/python-modules/granian { };
-@@ -11495,6 +11509,8 @@ self: super: with self; {
+@@ -12498,6 +12512,8 @@ self: super: with self; {
  
    obfsproxy = callPackage ../development/python-modules/obfsproxy { };
  
@@ -998,16 +923,7 @@ index 7b523906a..a34d0fe9f 100644
    objexplore = callPackage ../development/python-modules/objexplore { };
  
    objgraph = callPackage ../development/python-modules/objgraph {
-@@ -17923,6 +17939,8 @@ self: super: with self; {
- 
-   sievelib = callPackage ../development/python-modules/sievelib { };
- 
-+  sifts = callPackage ../development/python-modules/sifts { };
-+
-   signalrcore = callPackage ../development/python-modules/signalrcore { };
- 
-   signalslot = callPackage ../development/python-modules/signalslot { };
-@@ -21799,6 +21817,8 @@ self: super: with self; {
+@@ -23193,6 +23209,8 @@ self: super: with self; {
  
    yaxmldiff = callPackage ../development/python-modules/yaxmldiff { };
  

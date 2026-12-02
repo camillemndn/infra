@@ -71,16 +71,12 @@ in
     '';
 
     phpfpm.pools = {
-      firefly-iii.phpOptions = ''
-        log_errors = on
-        max_execution_time = 3600
-        memory_limit = 4G
-      '';
+      firefly-iii.phpOptions = {
+        max_execution_time = 3600;
+        memory_limit = "4G";
+      };
 
-      firefly-iii-data-importer.phpOptions = ''
-        log_errors = on
-        max_execution_time = 3600
-      '';
+      firefly-iii-data-importer.phpOptions.max_execution_time = 3600;
     };
   };
 }

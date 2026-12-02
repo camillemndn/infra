@@ -4,6 +4,9 @@
 }:
 
 {
+  # The frontend, on Home Assistant's default port.
+  networking.firewall.allowedTCPPorts = [ 8123 ];
+
   services = {
     home-assistant = rec {
       enable = true;
@@ -29,8 +32,6 @@
           py-sucks
           python-otbr-api
         ];
-
-      openFirewall = true;
 
       config = {
         default_config = { };

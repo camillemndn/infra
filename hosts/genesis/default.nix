@@ -8,6 +8,8 @@
 
   environment.systemPackages = with pkgs; [
     android-tools
+    # pw-jack: runs a JACK client on PipeWire.
+    pipewire.jack
     signalbackup-tools
   ];
 
@@ -30,7 +32,7 @@
   };
 
   programs = {
-    dms-shell.enable = true;
+    dux-shell.enable = true;
     nixvim.enable = true;
   };
 
@@ -39,14 +41,12 @@
 
     mullvad-vpn = {
       enable = true;
-      package = pkgs.mullvad-vpn;
+      gui.enable = true;
     };
 
     openssh.enable = false;
 
     pipewire = {
-      jack.enable = true;
-
       # Lists network PulseAudio sinks announced over Avahi, such as radiogaga,
       # with a fixed 500 ms latency on their tunnels.
       extraConfig.pipewire-pulse."10-zeroconf-discover"."pulse.cmd" = [
