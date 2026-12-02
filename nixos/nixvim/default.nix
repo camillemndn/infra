@@ -238,6 +238,8 @@ in
           panache = {
             enable = true;
             package = pkgs.unstable.panache;
+            # At the end of PATH: a dev shell's panache comes first.
+            packageFallback = true;
           };
 
           pyright.enable = true;
