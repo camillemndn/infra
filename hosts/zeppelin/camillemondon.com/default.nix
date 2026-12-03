@@ -80,6 +80,11 @@ in
             extraConfig = quartoCache;
           };
 
+          "/talks/defense/" = {
+            alias = "/srv/sites/thesis/www/slides/defense/";
+            extraConfig = quartoCache;
+          };
+
           "/talks/fosdem24-clevis/" = {
             alias = "/srv/sites/fosdem24-clevis/www/";
             extraConfig = quartoCache;
