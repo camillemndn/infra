@@ -27,9 +27,9 @@
       "owner": "zhaofengli",
       "repo": "colmena",
       "branch": "main",
-      "revision": "129f1e5e53b6ebb683a06b444160a54e352984f8",
-      "url": "https://github.com/zhaofengli/colmena/archive/129f1e5e53b6ebb683a06b444160a54e352984f8.tar.gz",
-      "hash": "sha256-GaQGLQzA3o/Mo9iOnPVHfCpyaY6QI8Vzecb+4+WWgCI="
+      "revision": "858a26f2f3b2c410ea94563640e93113ef8f5629",
+      "url": "https://github.com/zhaofengli/colmena/archive/858a26f2f3b2c410ea94563640e93113ef8f5629.tar.gz",
+      "hash": "sha256-glr7cCUWG3tk8q52Y62ihe4WYslkZloTxux0b3RC3TI="
     },
     "comin": {
       "type": "GitHub",
@@ -37,9 +37,9 @@
       "owner": "nlewo",
       "repo": "comin",
       "branch": "main",
-      "revision": "d4b8e0229154e00b0eb288498a09c499c0c4625e",
-      "url": "https://github.com/nlewo/comin/archive/d4b8e0229154e00b0eb288498a09c499c0c4625e.tar.gz",
-      "hash": "sha256-/2cjAC/PokDgT4lgwHCJ+/DH4ZOj1rxjC1rf76sE59w="
+      "revision": "d1fba021462e8bba69ada2547640ae67d8d10a92",
+      "url": "https://github.com/nlewo/comin/archive/d1fba021462e8bba69ada2547640ae67d8d10a92.tar.gz",
+      "hash": "sha256-6B2PkM2uSU+FOGmpTr8qAgB0TxSt2KTqlltShPNN2zg="
     },
     "disko": {
       "type": "GitHub",
@@ -137,9 +137,9 @@
       "owner": "NixOS",
       "repo": "nixpkgs",
       "branch": "nixos-26.11",
-      "revision": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
-      "url": "https://github.com/NixOS/nixpkgs/archive/ddb397fda8b255035d717e1d2b9170f57a8edfc7.tar.gz",
-      "hash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k="
+      "revision": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+      "url": "https://github.com/NixOS/nixpkgs/archive/dd3cfcafd3168dacca0c76edcb40f60247041ade.tar.gz",
+      "hash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI="
     },
     "nixpkgs-unstable": {
       "type": "GitHub",
@@ -177,9 +177,9 @@
       "owner": "nix-community",
       "repo": "stylix",
       "branch": "master",
-      "revision": "3482216365d1a373c31b5d500a8671ff78f66a10",
-      "url": "https://github.com/nix-community/stylix/archive/3482216365d1a373c31b5d500a8671ff78f66a10.tar.gz",
-      "hash": "sha256-Mv2wmGmur+kkEF3WdSfqrwrraAbRTnYjMPKVoWHpLd8="
+      "revision": "2cb86ec704362b44bac4e3659af05f0b7c875217",
+      "url": "https://github.com/nix-community/stylix/archive/2cb86ec704362b44bac4e3659af05f0b7c875217.tar.gz",
+      "hash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw="
     },
     "uptime-kuma-api": {
       "type": "Git",
