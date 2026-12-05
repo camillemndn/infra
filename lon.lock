@@ -27,9 +27,9 @@
       "owner": "zhaofengli",
       "repo": "colmena",
       "branch": "main",
-      "revision": "858a26f2f3b2c410ea94563640e93113ef8f5629",
-      "url": "https://github.com/zhaofengli/colmena/archive/858a26f2f3b2c410ea94563640e93113ef8f5629.tar.gz",
-      "hash": "sha256-glr7cCUWG3tk8q52Y62ihe4WYslkZloTxux0b3RC3TI="
+      "revision": "6ac77d1489641361b26edafd5a6022f4e275a048",
+      "url": "https://github.com/zhaofengli/colmena/archive/6ac77d1489641361b26edafd5a6022f4e275a048.tar.gz",
+      "hash": "sha256-k6g0lrFf8Imioruz3uYzjueAMKR+aNyKZncv9+NXWsY="
     },
     "comin": {
       "type": "GitHub",
@@ -77,9 +77,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "release-26.11",
-      "revision": "475da2fb56cd614867ca5609822d0423463df245",
-      "url": "https://github.com/nix-community/home-manager/archive/475da2fb56cd614867ca5609822d0423463df245.tar.gz",
-      "hash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE="
+      "revision": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
+      "url": "https://github.com/nix-community/home-manager/archive/945015d13ccc171a2d58cc5dff9c0ed4331549e1.tar.gz",
+      "hash": "sha256-vc76y0ChESUL4pTXJ+PNvgVJLDvauOrU27hgawpK3bQ="
     },
     "lanzaboote": {
       "type": "GitHub",
