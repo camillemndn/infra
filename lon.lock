@@ -27,9 +27,9 @@
       "owner": "zhaofengli",
       "repo": "colmena",
       "branch": "main",
-      "revision": "6ac77d1489641361b26edafd5a6022f4e275a048",
-      "url": "https://github.com/zhaofengli/colmena/archive/6ac77d1489641361b26edafd5a6022f4e275a048.tar.gz",
-      "hash": "sha256-k6g0lrFf8Imioruz3uYzjueAMKR+aNyKZncv9+NXWsY="
+      "revision": "75afae47e7effb1724f27cb4b71553be162536de",
+      "url": "https://github.com/zhaofengli/colmena/archive/75afae47e7effb1724f27cb4b71553be162536de.tar.gz",
+      "hash": "sha256-4FDgrq875Qt+qZ6q/yA2CwT2cG+02f3G1KtG8KFa/BQ="
     },
     "comin": {
       "type": "GitHub",
@@ -117,9 +117,9 @@
       "owner": "nix-community",
       "repo": "nixos-anywhere",
       "branch": "main",
-      "revision": "9874b58597a2d62fd0695280db70f9bb10d3c155",
-      "url": "https://github.com/nix-community/nixos-anywhere/archive/9874b58597a2d62fd0695280db70f9bb10d3c155.tar.gz",
-      "hash": "sha256-ew+TDbxOKHPkSzhwduJMCm1u2KyjENSKYHFrspkQxS8="
+      "revision": "58bdb570377fd6e8b6c59132daa649617d19833e",
+      "url": "https://github.com/nix-community/nixos-anywhere/archive/58bdb570377fd6e8b6c59132daa649617d19833e.tar.gz",
+      "hash": "sha256-OFtS8OfR9dIQGsXi9+aIKz7QOECQYTSKyGxFBQUuw20="
     },
     "nixos-hardware": {
       "type": "GitHub",
