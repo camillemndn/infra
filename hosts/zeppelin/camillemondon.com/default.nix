@@ -57,9 +57,17 @@ in
             extraConfig = quartoCache;
           };
 
-          "~ ^/projects/ot/(?<rest>.*)$".return = "301 /education/ot/$rest";
-          "~ ^/projects/icscoda/(?<rest>.*)$".return = "301 /education/icscoda/$rest";
-          "~ ^/projects/plnar/(?<rest>.*)$".return = "301 /education/plnar/$rest";
+          "/projects/ot/".extraConfig = ''
+            if ($request_uri ~ ^/projects/ot/(?<rest>.*)$) { return 301 /education/ot/$rest; }
+          '';
+
+          "/projects/icscoda/".extraConfig = ''
+            if ($request_uri ~ ^/projects/icscoda/(?<rest>.*)$) { return 301 /education/icscoda/$rest; }
+          '';
+
+          "/projects/plnar/".extraConfig = ''
+            if ($request_uri ~ ^/projects/plnar/(?<rest>.*)$) { return 301 /education/plnar/$rest; }
+          '';
 
           "/thesis/" = {
             alias = "/srv/sites/thesis/www/";
