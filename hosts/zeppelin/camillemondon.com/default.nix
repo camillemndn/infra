@@ -42,35 +42,36 @@ in
             extraConfig = quartoCache;
           };
 
-          "/projects/ot/" = {
+          "/education/ot/" = {
             alias = "/srv/sites/optimal-transport/www/";
             extraConfig = quartoCache;
           };
 
-          "/projects/icscoda/" = {
+          "/education/icscoda/" = {
             alias = "/srv/sites/icscoda/www/";
             extraConfig = quartoCache;
           };
 
-          "/projects/plnar/" = {
+          "/education/plnar/" = {
             alias = "/srv/sites/plnar/www/";
             extraConfig = quartoCache;
           };
 
-          "/projects/random-densities/" = {
+          "~ ^/projects/ot/(?<rest>.*)$".return = "301 /education/ot/$rest";
+          "~ ^/projects/icscoda/(?<rest>.*)$".return = "301 /education/icscoda/$rest";
+          "~ ^/projects/plnar/(?<rest>.*)$".return = "301 /education/plnar/$rest";
+
+          "/thesis/" = {
             alias = "/srv/sites/thesis/www/";
             extraConfig = quartoCache;
-            basicAuthFile = "/srv/sites/thesis_auth";
           };
 
-          "/random-densities/".return = "301 https://$server_name/projects$request_uri";
-
-          "/publications/2025/icscomplex/" = {
+          "/publications/2026/icscomplex/" = {
             alias = "/srv/sites/icscomplex/www/";
             extraConfig = quartoCache;
           };
 
-          "/publications/2025/danova/" = {
+          "/publications/2026/danova/" = {
             alias = "/srv/sites/danova/www/";
             extraConfig = quartoCache;
           };
@@ -78,11 +79,7 @@ in
           "/publications/2026/icsfobi/" = {
             alias = "/srv/sites/icsfobi/www/";
             extraConfig = quartoCache;
-          };
-
-          "/talks/defense/" = {
-            alias = "/srv/sites/thesis/www/slides/defense/";
-            extraConfig = quartoCache;
+            basicAuthFile = "/srv/sites/icsfobi_auth";
           };
 
           "/talks/fosdem24-clevis/" = {
