@@ -37,9 +37,9 @@
       "owner": "nlewo",
       "repo": "comin",
       "branch": "main",
-      "revision": "d1fba021462e8bba69ada2547640ae67d8d10a92",
-      "url": "https://github.com/nlewo/comin/archive/d1fba021462e8bba69ada2547640ae67d8d10a92.tar.gz",
-      "hash": "sha256-6B2PkM2uSU+FOGmpTr8qAgB0TxSt2KTqlltShPNN2zg="
+      "revision": "547a10f3a3ff24c776425bc518f06c778de06d89",
+      "url": "https://github.com/nlewo/comin/archive/547a10f3a3ff24c776425bc518f06c778de06d89.tar.gz",
+      "hash": "sha256-cbRRXdwLBYkGL74keUyH8rI2I1B1KojfXG3PHWXWqok="
     },
     "disko": {
       "type": "GitHub",
@@ -47,9 +47,9 @@
       "owner": "nix-community",
       "repo": "disko",
       "branch": "master",
-      "revision": "b4b178f363e2e301a6137d734414b1c0182690aa",
-      "url": "https://github.com/nix-community/disko/archive/b4b178f363e2e301a6137d734414b1c0182690aa.tar.gz",
-      "hash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ="
+      "revision": "4c5311618475463ea759d4a6f8db95e135e665e4",
+      "url": "https://github.com/nix-community/disko/archive/4c5311618475463ea759d4a6f8db95e135e665e4.tar.gz",
+      "hash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8="
     },
     "dns": {
       "type": "GitHub",
@@ -67,9 +67,9 @@
       "owner": "cachix",
       "repo": "git-hooks.nix",
       "branch": "master",
-      "revision": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
-      "url": "https://github.com/cachix/git-hooks.nix/archive/26f3f17f0d64137a569aa30ad953a59ab6662be2.tar.gz",
-      "hash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk="
+      "revision": "98ad280009bf252197b1ea9f47830b1792c48659",
+      "url": "https://github.com/cachix/git-hooks.nix/archive/98ad280009bf252197b1ea9f47830b1792c48659.tar.gz",
+      "hash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM="
     },
     "home-manager": {
       "type": "GitHub",
@@ -77,9 +77,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "release-26.11",
-      "revision": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
-      "url": "https://github.com/nix-community/home-manager/archive/945015d13ccc171a2d58cc5dff9c0ed4331549e1.tar.gz",
-      "hash": "sha256-vc76y0ChESUL4pTXJ+PNvgVJLDvauOrU27hgawpK3bQ="
+      "revision": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
+      "url": "https://github.com/nix-community/home-manager/archive/2020811f261f0a8257e5da64fcff740fb11e6b2e.tar.gz",
+      "hash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc="
     },
     "lanzaboote": {
       "type": "GitHub",
@@ -97,9 +97,9 @@
       "owner": "mic92",
       "repo": "nix-index-database",
       "branch": "main",
-      "revision": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
-      "url": "https://github.com/mic92/nix-index-database/archive/dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5.tar.gz",
-      "hash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4="
+      "revision": "8b44a868d76dad6f757029e918541b3803a3539d",
+      "url": "https://github.com/mic92/nix-index-database/archive/8b44a868d76dad6f757029e918541b3803a3539d.tar.gz",
+      "hash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk="
     },
     "nix-minecraft": {
       "type": "GitHub",
@@ -117,9 +117,9 @@
       "owner": "nix-community",
       "repo": "nixos-anywhere",
       "branch": "main",
-      "revision": "58bdb570377fd6e8b6c59132daa649617d19833e",
-      "url": "https://github.com/nix-community/nixos-anywhere/archive/58bdb570377fd6e8b6c59132daa649617d19833e.tar.gz",
-      "hash": "sha256-OFtS8OfR9dIQGsXi9+aIKz7QOECQYTSKyGxFBQUuw20="
+      "revision": "8a02f36fb0e1451749e83d867dd3ab41ce8ef230",
+      "url": "https://github.com/nix-community/nixos-anywhere/archive/8a02f36fb0e1451749e83d867dd3ab41ce8ef230.tar.gz",
+      "hash": "sha256-4mrK6pTIgGa0Tg66+nnzsx6NxQXUoiJ0O0Pg/D5X5EU="
     },
     "nixos-hardware": {
       "type": "GitHub",
@@ -127,9 +127,9 @@
       "owner": "NixOS",
       "repo": "nixos-hardware",
       "branch": "master",
-      "revision": "274a526859231d19c0de183ffb3b97857461b6c8",
-      "url": "https://github.com/NixOS/nixos-hardware/archive/274a526859231d19c0de183ffb3b97857461b6c8.tar.gz",
-      "hash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo="
+      "revision": "1a1580fdca23cb28a98e75784529a189542ab01e",
+      "url": "https://github.com/NixOS/nixos-hardware/archive/1a1580fdca23cb28a98e75784529a189542ab01e.tar.gz",
+      "hash": "sha256-51FTui4/k5GFl9Zg+sKkLd/wzJeqkpzS8jzzxhT1dms="
     },
     "nixpkgs": {
       "type": "GitHub",
@@ -137,9 +137,9 @@
       "owner": "NixOS",
       "repo": "nixpkgs",
       "branch": "nixos-26.11",
-      "revision": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
-      "url": "https://github.com/NixOS/nixpkgs/archive/dd3cfcafd3168dacca0c76edcb40f60247041ade.tar.gz",
-      "hash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI="
+      "revision": "4d32be5ef474bfdd57d7074c70e61e1f029b62af",
+      "url": "https://github.com/NixOS/nixpkgs/archive/4d32be5ef474bfdd57d7074c70e61e1f029b62af.tar.gz",
+      "hash": "sha256-VOpY2+ZkjM73wWLzA8h/wH6K6oCNd0xkPz/pTEQ4uPE="
     },
     "nixpkgs-unstable": {
       "type": "GitHub",
@@ -147,9 +147,9 @@
       "owner": "NixOS",
       "repo": "nixpkgs",
       "branch": "nixos-unstable",
-      "revision": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "url": "https://github.com/NixOS/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz",
-      "hash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
+      "revision": "f13cc2263db2091fb4650f8029eb334455cbde33",
+      "url": "https://github.com/NixOS/nixpkgs/archive/f13cc2263db2091fb4650f8029eb334455cbde33.tar.gz",
+      "hash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA="
     },
     "nixvim": {
       "type": "GitHub",
@@ -177,9 +177,9 @@
       "owner": "nix-community",
       "repo": "stylix",
       "branch": "master",
-      "revision": "2cb86ec704362b44bac4e3659af05f0b7c875217",
-      "url": "https://github.com/nix-community/stylix/archive/2cb86ec704362b44bac4e3659af05f0b7c875217.tar.gz",
-      "hash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw="
+      "revision": "e58bc9045048a20e8e69198b698924c3eac045e5",
+      "url": "https://github.com/nix-community/stylix/archive/e58bc9045048a20e8e69198b698924c3eac045e5.tar.gz",
+      "hash": "sha256-36R2EmHGmBeV716Au00MlA5Jwnf3nPrmLb2u4BNghdQ="
     },
     "uptime-kuma-api": {
       "type": "Git",
