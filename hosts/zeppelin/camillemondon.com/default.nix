@@ -101,17 +101,17 @@ in
           };
 
           "/talks/jds2024/" = {
-            alias = "/srv/sites/thesis/www/slides/jds2024/";
+            alias = "/srv/sites/icscomplex/www/slides/jds2024/";
             extraConfig = quartoCache;
           };
 
           "/talks/codawork2024/" = {
-            alias = "/srv/sites/thesis/www/slides/codawork2024/";
+            alias = "/srv/sites/icscomplex/www/slides/codawork2024/";
             extraConfig = quartoCache;
           };
 
           "/talks/helsinki2025/" = {
-            alias = "/srv/sites/thesis/www/slides/helsinki2025/";
+            alias = "/srv/sites/icscomplex/www/slides/helsinki2025/";
             extraConfig = quartoCache;
           };
 
@@ -121,7 +121,7 @@ in
           };
 
           "/talks/tse2025/" = {
-            alias = "/srv/sites/thesis/www/slides/tse2025/";
+            alias = "/srv/sites/icscomplex/www/slides/tse2025/";
             extraConfig = quartoCache;
           };
 
