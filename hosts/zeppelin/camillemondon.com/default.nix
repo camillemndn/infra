@@ -95,10 +95,9 @@ in
             extraConfig = quartoCache;
           };
 
-          "/talks/fda/" = {
-            alias = "/srv/sites/thesis/www/slides/fda/";
-            extraConfig = quartoCache;
-          };
+          "/talks/fda/".extraConfig = ''
+            if ($request_uri ~ ^/talks/fda/(?<rest>.*)$) { return 301 /teaching/fda/$rest; }
+          '';
 
           "/talks/jds2024/" = {
             alias = "/srv/sites/icscomplex/www/slides/jds2024/";
@@ -128,6 +127,11 @@ in
           "/teaching/hidimdaml".extraConfig = ''
             rewrite ^/teaching/hidimdaml/(.*)$ https://hidimdaml.camillemondon.com/$1 permanent;
           '';
+
+          "/teaching/fda/" = {
+            alias = "/srv/sites/thesis/www/slides/fda/";
+            extraConfig = quartoCache;
+          };
 
           "/teaching/ics/" = {
             alias = "/srv/sites/thesis/www/slides/ics/";
