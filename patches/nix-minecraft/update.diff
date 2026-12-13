@@ -98,10 +98,21 @@ index 3c36502..27fd1d8 100644
        "libraries": [
          "com.electronwill.night-config:core:3.9.0",
 diff --git a/pkgs/paper-servers/lock.json b/pkgs/paper-servers/lock.json
-index 41ee057..2f62c3b 100644
+index 41ee057..9826d34 100644
 --- a/pkgs/paper-servers/lock.json
 +++ b/pkgs/paper-servers/lock.json
-@@ -23551,6 +23551,18 @@
+@@ -19381,6 +19381,10 @@
+     "132": {
+       "url": "https://fill-data.papermc.io/v1/objects/5ffef465eeeb5f2a3c23a24419d97c51afd7dbb4923ff42df9a3f58bba1ccfba/paper-1.21.11-132.jar",
+       "sha256": "5ffef465eeeb5f2a3c23a24419d97c51afd7dbb4923ff42df9a3f58bba1ccfba"
++    },
++    "133": {
++      "url": "https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar",
++      "sha256": "2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1"
+     }
+   },
+   "1.21.11-pre3": {
+@@ -23551,6 +23555,26 @@
      "270": {
        "url": "https://fill-data.papermc.io/v1/objects/23a8affe49e26addf19750811901b231af6276eecd0d62de6c665878a2610cb3/paper-26.3-270.jar",
        "sha256": "23a8affe49e26addf19750811901b231af6276eecd0d62de6c665878a2610cb3"
@@ -117,10 +128,18 @@ index 41ee057..2f62c3b 100644
 +    "273": {
 +      "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
 +      "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364"
++    },
++    "276": {
++      "url": "https://fill-data.papermc.io/v1/objects/f2602d5cf0786b3a09a7b45a9ea00f91fe4589a8e807fb1e5fdf07341d237e70/paper-26.3-276.jar",
++      "sha256": "f2602d5cf0786b3a09a7b45a9ea00f91fe4589a8e807fb1e5fdf07341d237e70"
++    },
++    "277": {
++      "url": "https://fill-data.papermc.io/v1/objects/7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425/paper-26.3-277.jar",
++      "sha256": "7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425"
      }
    },
    "26.3-rc-3": {
-@@ -23558,5 +23570,155 @@
+@@ -23558,5 +23582,159 @@
        "url": "https://fill-data.papermc.io/v1/objects/098602998d2676ad8ec36e53b0da3ccb9f5e9b901ddfac9ee5b6fe50a330f6f3/paper-26.3-rc-3-1.jar",
        "sha256": "098602998d2676ad8ec36e53b0da3ccb9f5e9b901ddfac9ee5b6fe50a330f6f3"
      }
@@ -185,6 +204,10 @@ index 41ee057..2f62c3b 100644
 +    "64": {
 +      "url": "https://fill-data.papermc.io/v1/objects/0836f9303b8a4e5b251c6029965f81447105d6123247a9e53ed9c212a47a6bea/paper-26.4-64.jar",
 +      "sha256": "0836f9303b8a4e5b251c6029965f81447105d6123247a9e53ed9c212a47a6bea"
++    },
++    "65": {
++      "url": "https://fill-data.papermc.io/v1/objects/f0904dab9d0c12cf3880fb95021337aa1a0d58ac77c3474c14b7df60d17b414f/paper-26.4-65.jar",
++      "sha256": "f0904dab9d0c12cf3880fb95021337aa1a0d58ac77c3474c14b7df60d17b414f"
 +    }
 +  },
 +  "26.4-rc-1": {
@@ -290,10 +313,10 @@ index d78a32f..fd0c75f 100644
  }
 \ No newline at end of file
 diff --git a/pkgs/purpur-servers/lock.json b/pkgs/purpur-servers/lock.json
-index 3f0b984..69bb7b9 100644
+index 3f0b984..68ebca5 100644
 --- a/pkgs/purpur-servers/lock.json
 +++ b/pkgs/purpur-servers/lock.json
-@@ -7498,6 +7498,17 @@
+@@ -7498,6 +7498,20 @@
      },
      "2661": {
        "sha256": "2497b774580107ff0b9bc14fed86e87282162f9971fdaa3dd6836304b03dbcc5"
@@ -308,6 +331,9 @@ index 3f0b984..69bb7b9 100644
 +    },
 +    "2664": {
 +      "sha256": "82932239474549b82a0df2ecdee7239c232c35c6fbd5f0393a7436f0b0049528"
++    },
++    "2665": {
++      "sha256": "73fc943a9bd8aaa5d9c5572310abccb06f4eef12a1e173d34be5d3bb4eeb1a77"
      }
    }
  }
