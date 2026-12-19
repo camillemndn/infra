@@ -22,7 +22,11 @@
     description = "Michel";
 
     extraGroups = [
+      "audio"
+      "lp"
       "networkmanager"
+      "pipewire"
+      "scanner"
       "wheel"
     ];
 
