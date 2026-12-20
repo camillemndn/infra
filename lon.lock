@@ -77,9 +77,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "release-26.11",
-      "revision": "5d530c2d34fbaeb586fa426147423f66966a2048",
-      "url": "https://github.com/nix-community/home-manager/archive/5d530c2d34fbaeb586fa426147423f66966a2048.tar.gz",
-      "hash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk="
+      "revision": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+      "url": "https://github.com/nix-community/home-manager/archive/9119e111003c5f7bacaf5c51e554f93d8c32f1f1.tar.gz",
+      "hash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8="
     },
     "lanzaboote": {
       "type": "GitHub",
@@ -137,9 +137,9 @@
       "owner": "NixOS",
       "repo": "nixpkgs",
       "branch": "nixos-26.11",
-      "revision": "d33083e70a19ddc785e800fe616d5458c4651efb",
-      "url": "https://github.com/NixOS/nixpkgs/archive/d33083e70a19ddc785e800fe616d5458c4651efb.tar.gz",
-      "hash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y="
+      "revision": "458eea23fac6699754aa45b16e705cbb3ce75ef3",
+      "url": "https://github.com/NixOS/nixpkgs/archive/458eea23fac6699754aa45b16e705cbb3ce75ef3.tar.gz",
+      "hash": "sha256-YUuczPj9zHlTbte2pekR56cN5hZ5B9ykGG3jCao9bEo="
     },
     "nixpkgs-unstable": {
       "type": "GitHub",
