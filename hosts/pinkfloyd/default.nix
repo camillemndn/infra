@@ -34,10 +34,9 @@
 
     packages = with pkgs; [
       freecad
+      gmetronome
       hydrogen
-      metronome
       musescore
-      qgis
       qpwgraph
     ];
   };
