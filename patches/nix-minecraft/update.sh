@@ -27,7 +27,8 @@ root=$(cd "$patches/../.." && pwd)
 out=${1:-$patches/update.diff}
 
 pinned() {
-  nix-instantiate --eval --json -E "(import $root/lon.nix).$1" | tr -d '"'
+  # Evaluation alone can return a store path before it exists on disk.
+  nix build --no-link --print-out-paths -f "$root/lon.nix" "$1"
 }
 
 src=$(pinned nix-minecraft)
